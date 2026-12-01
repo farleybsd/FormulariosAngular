@@ -3,6 +3,7 @@ import { SimplesForm } from './feature/1.simple-form/simples-form.component';
 import { NativeFields } from './feature/2.native-fields/native-fields.component';
 import { SubForms } from './feature/3.sub-forms/sub-forms.component';
 import { TranslateModel } from './feature/4.translate-model/translate-model.component';
+import { ArrayField } from './feature/5.array-field/array-field.component';
 
 export const routes: Routes = [
   {
@@ -16,8 +17,13 @@ export const routes: Routes = [
   {
     path: '3-sub-forms',
     component: SubForms,
-  },{
+  },
+  {
      path: '4-Translate-Model',
     component: TranslateModel,
+  },
+  {
+     path: '5-Array-Field',
+    component: ArrayField,
   }
 ];
