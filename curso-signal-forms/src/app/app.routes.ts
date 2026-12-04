@@ -4,6 +4,7 @@ import { NativeFields } from './feature/2.native-fields/native-fields.component'
 import { SubForms } from './feature/3.sub-forms/sub-forms.component';
 import { TranslateModel } from './feature/4.translate-model/translate-model.component';
 import { ArrayField } from './feature/5.array-field/array-field.component';
+import { Validators } from './feature/6.Validators/validators.component';
 
 export const routes: Routes = [
   {
@@ -25,5 +26,9 @@ export const routes: Routes = [
   {
      path: '5-Array-Field',
     component: ArrayField,
+  },
+   {
+     path: '6-Validators',
+    component: Validators,
   }
 ];

@@ -1,0 +1,41 @@
+<fieldset class="fieldset">
+  <legend class="legend">
+    Username
+  </legend>
+  <input type="text" class="input" placeholder="Username do Funcionario" [formField]="form.username">
+  @for ( error of form.username().errors() ; track error) {
+  <div class="text-error">{{error.message}}</div>
+  }
+  <div>
+    touched: {{form.username().touched()}}
+  </div>
+</fieldset>
+
+<fieldset class="fieldset">
+  <legend class="legend">
+    Idade
+  </legend>
+  <input type="number" class="input" placeholder="Idade do Funcionario" [formField]="form.age">
+  @for ( error of form.age().errors() ; track error) {
+  <div class="text-error">{{error.message}}</div>
+  }
+   <div>
+    dirty: {{form.age().dirty()}}
+  </div>
+</fieldset>
+
+<fieldset class="fieldset">
+  <legend class="legend">
+    Email
+  </legend>
+  <input type="email" class="input" placeholder="Email do Funcionario" [formField]="form.email">
+  @for ( error of form.email().errors() ; track error) {
+  <div class="text-error">{{error.message}}</div>
+  }
+   <div>
+    valid: {{form.email().valid()}}
+  </div>
+    <div>
+    invalid: {{form.email().invalid()}}
+  </div>
+</fieldset>
