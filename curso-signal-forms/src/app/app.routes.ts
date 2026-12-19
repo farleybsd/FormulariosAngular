@@ -5,6 +5,8 @@ import { SubForms } from './feature/3.sub-forms/sub-forms.component';
 import { TranslateModel } from './feature/4.translate-model/translate-model.component';
 import { ArrayField } from './feature/5.array-field/array-field.component';
 import { Validators } from './feature/6.Validators/validators.component';
+import { StateClasses } from './feature/7.state-classes/state-classes.component';
+import { Metadata } from './feature/8.metadata/metadata.component';
 
 export const routes: Routes = [
   {
@@ -30,5 +32,13 @@ export const routes: Routes = [
    {
      path: '6-Validators',
     component: Validators,
+  },
+  {
+     path: '7-State-Classe',
+    component: StateClasses,
+  },
+  {
+    path: 'Metadata',
+    component: Metadata,
   }
 ];

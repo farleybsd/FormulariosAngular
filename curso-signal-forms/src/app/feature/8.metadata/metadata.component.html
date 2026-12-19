@@ -1,0 +1,27 @@
+<fieldset class="fieldset">
+  <legend class="fieldset-legend">Username</legend>
+  <input type="text" class="input" [formField]="form.username" />
+  <p class="text-info">{{form.username().metadata(USERNAME_HELP)!()}}</p>
+
+  @if(form.username().touched()){
+  @for (erro of form.username().errors(); track erro) {
+  <p class="text-error">{{erro.message}}</p>
+  }
+  }
+
+</fieldset>
+
+<fieldset class="fieldset">
+  <legend class="fieldset-legend">Senha</legend>
+  <input type="text" class="input" [formField]="form.password" />
+  <p [class]="passwordScoreClass()">{{passwordScore()}}</p>
+  @for ( item of form.password().metadata(HELP_LIST)!() ; track item ) {
+  <p class="text-info">{{item}}</p>
+  }
+  <!-- @if(form.password().touched()){
+  @for (erro of form.password().errors(); track erro) {
+  <p class="text-error">{{erro.message}}</p>
+  }
+  } -->
+
+</fieldset>

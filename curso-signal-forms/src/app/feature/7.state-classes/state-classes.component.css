@@ -1,0 +1,19 @@
+/* .ng-pristine{
+  border-color: blueviolet;
+} */
+
+/* .ng-valid.ng-touched{
+  border-color: green;
+}
+
+.ng-invalid.ng-touched{
+  border-color: red;
+} */
+
+.ng-valid{
+  border-color: green;
+}
+
+.ng-invalid{
+  border-color: red;
+}
