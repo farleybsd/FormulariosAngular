@@ -1,0 +1,28 @@
+<form [formRoot]="form">
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Nome</legend>
+    <input type="text" class="input" [formField]="form.name" />
+    @for (error of form.name().errors(); track error) {
+      <p class="label text-error">{{ error.message }}</p>
+    }
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Username</legend>
+    <input type="text" class="input" [formField]="form.username" />
+    @for (error of form.username().errors(); track error) {
+      <p class="label text-error">{{ error.message }}</p>
+    }
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Email</legend>
+    <input type="text" class="input" [formField]="form.email" />
+    @for (error of form.email().errors(); track error) {
+      <p class="label text-error">{{ error.message }}</p>
+    }
+  </fieldset>
+
+  <button class="btn btn-primary" type="submit">Salvar</button>
+</form>

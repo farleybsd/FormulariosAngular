@@ -1,0 +1,17 @@
+<fieldset class="fieldset">
+  <legend class="fieldset-legend">Nome</legend>
+  <input type="text" class="input" [formField]="form.name">
+
+  @for (error of form.name().errors(); track error) {
+    <span class="text-error">{{ error.message }}</span>
+  }
+</fieldset>
+
+<fieldset class="fieldset">
+  <legend class="fieldset-legend">Preço</legend>
+  <input type="number" class="input" [formField]="form.price">
+
+  @for (error of form.price().errors(); track error) {
+    <span class="text-error">{{ error.message }}</span>
+  }
+</fieldset>

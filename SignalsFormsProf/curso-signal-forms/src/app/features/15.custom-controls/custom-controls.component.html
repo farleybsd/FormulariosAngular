@@ -1,0 +1,8 @@
+<app-otp [formField]="form.otp" />
+
+<button class="btn btn-primary" (click)="reset()">Reset</button>
+<button class="btn btn-primary" (click)="focus()">Focus</button>
+
+<div>
+  Value: {{ form().value() | json }}
+</div>

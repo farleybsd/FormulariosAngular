@@ -1,0 +1,15 @@
+<form [formGroup]="form">
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Nome</legend>
+    <input type="text" class="input" formControlName="name" />
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Email</legend>
+    <input type="text" class="input" [formField]="form.controls.email.fieldTree" />
+
+    @for (error of form.controls.email.fieldTree().errors(); track error) {
+      <p class="label text-error">{{ error.message }}</p>
+    }
+  </fieldset>
+</form>

@@ -1,0 +1,13 @@
+<fieldset class="fieldset">
+  @if (label()) {
+    <legend class="fieldset-legend">{{ label() }}</legend>
+  }
+
+  <ng-content />
+
+  @if (touched()) {
+    @for (error of errors(); track error.kind) {
+      <p class="label text-error">{{ error.message }}</p>
+    }
+  }
+</fieldset>

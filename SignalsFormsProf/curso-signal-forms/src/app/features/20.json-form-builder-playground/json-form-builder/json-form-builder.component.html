@@ -1,0 +1,98 @@
+@if (form) {
+  <form [formRoot]="form">
+    @for (item of uiFields(); track item.name) {
+      @switch (item.type) {
+        @case ('text') {
+          <app-fieldset [label]="item.label">
+            <input
+              type="text"
+              class="input"
+              [placeholder]="item.placeholder"
+              [formField]="item.fieldTree"
+            />
+          </app-fieldset>
+        }
+
+        @case ('password') {
+          <app-fieldset [label]="item.label">
+            <input
+              type="password"
+              class="input"
+              [placeholder]="item.placeholder"
+              [formField]="item.fieldTree"
+            />
+          </app-fieldset>
+        }
+
+        @case ('email') {
+          <app-fieldset [label]="item.label">
+            <input
+              type="email"
+              class="input"
+              [placeholder]="item.placeholder"
+              [formField]="item.fieldTree"
+            />
+          </app-fieldset>
+        }
+
+        @case ('number') {
+          <app-fieldset [label]="item.label">
+            <input
+              type="number"
+              class="input"
+              [placeholder]="item.placeholder"
+              [formField]="item.fieldTree"
+            />
+          </app-fieldset>
+        }
+
+        @case ('select') {
+          <app-fieldset [label]="item.label">
+            <select class="select" [formField]="item.fieldTree">
+              @if (item.placeholder) {
+                <option disabled selected>{{ item.placeholder }}</option>
+              }
+
+              @for (option of item.options; track option.label) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </app-fieldset>
+        }
+
+        @case ('checkbox') {
+          <app-fieldset [label]="item.label">
+            <label class="label">
+              <input type="checkbox" class="checkbox" [formField]="item.fieldTree" />
+              {{ item.legend }}
+            </label>
+          </app-fieldset>
+        }
+
+        @case ('radio') {
+          <app-fieldset [label]="item.label">
+            @for (option of item.options; track option.label) {
+              <label class="label">
+                <input type="radio" class="radio" [formField]="item.fieldTree" />
+                {{ option.label }}
+              </label>
+            }
+          </app-fieldset>
+        }
+      }
+    }
+
+    <div class="flex justify-end mt-4">
+      <button
+        class="btn btn-primary"
+        [disabled]="form().invalid() || form().submitting() || form().pending()"
+      >
+        @if (form().submitting()) {
+          {{ schema().submitBtn?.submittingLabel || 'Enviando...' }}
+        } @else {
+          {{ schema().submitBtn?.label || 'Enviar' }}
+        }
+      </button>
+    </div>
+  </form>
+}

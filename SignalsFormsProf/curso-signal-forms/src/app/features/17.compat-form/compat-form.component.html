@@ -1,0 +1,58 @@
+<form [formRoot]="form">
+  <!-- <fieldset class="fieldset">
+    <legend class="fieldset-legend">Nome</legend>
+    <input type="text" class="input" formControlName="name" />
+  </fieldset> -->
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Senha</legend>
+    <input type="text" class="input" [formField]="form.password" />
+
+    @for (error of form.password().errors(); track error) {
+      <p class="label text-error">
+        @if (error.kind === 'weakPassword') {
+          Senha muito fraca!
+        }
+      </p>
+    }
+  </fieldset>
+
+  @let creditCardPaymentForm = form.creditCardPayment().control();
+
+  <form [formGroup]="creditCardPaymentForm">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Número do cartão</legend>
+      <input type="text" class="input" formControlName="number" />
+
+      @let number = creditCardPaymentForm.controls.number;
+
+      @if (number.hasError('required')) {
+        <p class="label text-error">Campo obrigatório</p>
+      }
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">CVV</legend>
+      <input type="text" class="input" formControlName="cvv" />
+
+      @let cvv = creditCardPaymentForm.controls.cvv;
+
+      @if (cvv.hasError('required')) {
+        <p class="label text-error">Campo obrigatório</p>
+      }
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Data de expiração</legend>
+      <input type="text" class="input" formControlName="expirationDate" />
+
+      @let expirationDate = creditCardPaymentForm.controls.expirationDate;
+
+      @if (expirationDate.hasError('required')) {
+        <p class="label text-error">Campo obrigatório</p>
+      }
+    </fieldset>
+  </form>
+
+  {{ formValue() | json }}
+</form>

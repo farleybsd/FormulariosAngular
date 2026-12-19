@@ -1,0 +1,14 @@
+<label class="otp">
+  @for (item of numberQuantityArray(); track $index) {
+    <span></span>
+  }
+  <input
+    #input
+    type="text"
+    [(ngModel)]="value"
+    autocomplete="one-time-code"
+    inputmode="numeric"
+    [maxlength]="resolvedMaxLength()"
+    (blur)="touch.emit()"
+  />
+</label>

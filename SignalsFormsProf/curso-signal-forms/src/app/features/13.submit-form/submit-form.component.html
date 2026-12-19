@@ -1,0 +1,28 @@
+<form [formRoot]="form">
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Username</legend>
+    <input type="text" class="input" [formField]="form.username" />
+
+    <div>touched: {{ form.username().touched() }}</div>
+    <div>dirty: {{ form.username().dirty() }}</div>
+
+    @for (error of form.username().errors(); track error) {
+      <span class="text-error">{{ error.message }}</span>
+    }
+
+    @if (form.username().pending()) {
+      <span class="text-info">Verificando...</span>
+    }
+
+    @if (errorMessage()) {
+      <div class="text-error">{{ errorMessage() }}</div>
+    }
+    <button type="submit" [disabled]="form().submitting()" class="btn btn-primary">
+      @if (form().submitting()) {
+        Enviando...
+      } @else {
+        Enviar
+      }
+    </button>
+  </fieldset>
+</form>

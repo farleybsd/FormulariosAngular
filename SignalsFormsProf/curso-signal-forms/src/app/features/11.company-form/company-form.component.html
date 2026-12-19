@@ -1,0 +1,95 @@
+<fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+  <legend class="fieldset-legend">Dados da empresa</legend>
+
+  <label class="label">
+    <input type="checkbox" class="checkbox" [(ngModel)]="isApproved" />
+    Empresa aprovada
+  </label>
+
+  <label class="label">CNPJ</label>
+  <input type="text" class="input" placeholder="xxx" [formField]="form.company.cnpj" />
+  Dirty: {{ form.company.cnpj().dirty() }} Touched: {{ form.company.cnpj().touched() }}
+
+  <label class="label">Razão Social</label>
+  <input type="text" class="input" placeholder="xxx" [formField]="form.company.legalName" />
+  Dirty: {{ form.company.legalName().dirty() }} Touched: {{ form.company.legalName().touched() }}
+</fieldset>
+
+<fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+  <legend class="fieldset-legend">ICMS</legend>
+
+  <label class="label">
+    <input type="checkbox" class="checkbox" [(ngModel)]="isTaxPayer" />
+    É contribuinte ICMS?
+  </label>
+
+  <label class="label">
+    <input type="checkbox" class="checkbox" [formField]="form.sellsProduct" />
+    Vende produtos?
+  </label>
+
+  <label class="label">Registro estatual</label>
+  <input
+    type="text"
+    class="input"
+    placeholder="Digite seu registro estatual"
+    [formField]="form.stateRegistration"
+  />
+  @for (error of form.stateRegistration().errors(); track error) {
+    <span class="text-error">{{ error.message }}</span>
+  }
+
+  <label class="label">Regime tributário</label>
+  <input
+    type="text"
+    class="input"
+    placeholder="Digite seu regime tributário"
+    [formField]="form.taxRegime"
+  />
+  @for (error of form.taxRegime().errors(); track error) {
+    <span class="text-error">{{ error.message }}</span>
+  }
+
+  <label class="label">Estado (UF)</label>
+  <input type="text" class="input" placeholder="Estado (UF)" [formField]="form.addressState" />
+  @for (error of form.addressState().errors(); track error) {
+    <span class="text-error">{{ error.message }}</span>
+  }
+</fieldset>
+
+<fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+  <legend class="fieldset-legend">Pagamento</legend>
+
+  @for (reason of form.payment().disabledReasons(); track reason) {
+    <span class="text-warning">{{ reason.message }}</span>
+  }
+
+  <label class="label">Forma de pagamento</label>
+  <select class="select" [formField]="form.payment.method">
+    <option disabled selected>Escolha uma opção</option>
+    <option value="pix">Pix</option>
+    <option value="bank">Transferência bancária</option>
+  </select>
+
+  @if (!form.payment.pix().hidden()) {
+    <label class="label">Chave pix</label>
+    <input type="text" class="input" placeholder="xxx" [formField]="form.payment.pix.key" />
+    Dirty: {{ form.payment.pix.key().dirty() }} Touched: {{ form.payment.pix.key().touched() }}
+  }
+
+  @if (!form.payment.bank().hidden()) {
+    <label class="label">Código do Banco</label>
+    <input type="text" class="input" placeholder="xxx" [formField]="form.payment.bank.code" />
+    Dirty: {{ form.payment.bank.code().dirty() }} Touched: {{ form.payment.bank.code().touched() }}
+
+    <label class="label">Agência</label>
+    <input type="text" class="input" placeholder="xxx" [formField]="form.payment.bank.agency" />
+    Dirty: {{ form.payment.bank.agency().dirty() }} Touched:
+    {{ form.payment.bank.agency().touched() }}
+
+    <label class="label">Conta</label>
+    <input type="text" class="input" placeholder="xxx" [formField]="form.payment.bank.account" />
+    Dirty: {{ form.payment.bank.account().dirty() }} Touched:
+    {{ form.payment.bank.account().touched() }}
+  }
+</fieldset>

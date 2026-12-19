@@ -1,0 +1,25 @@
+<ul class="steps steps-vertical lg:steps-horizontal">
+  @for (item of steps(); track item.label) {
+    <li class="step" [class.step-primary]="$index <= currentStepIndex()" [routerLink]="item.path">
+      {{ item.label }}
+    </li>
+  }
+</ul>
+
+<router-outlet></router-outlet>
+
+<div class="flex justify-between mt-6">
+  <button class="btn btn-primary" [disabled]="isFirstStep()" (click)="previousStep()">
+    Voltar
+  </button>
+
+  @if (isLastStep()) {
+    <button class="btn btn-primary" [disabled]="!isCurrentStepFormValid()" (click)="submit()">
+      Salvar
+    </button>
+  } @else {
+    <button class="btn btn-primary" [disabled]="!isCurrentStepFormValid()" (click)="nextStep()">
+      Avançar
+    </button>
+  }
+</div>
