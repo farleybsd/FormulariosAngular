@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { httpResource } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  Signal,
+  signal,
+  untracked,
+} from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
   createMetadataKey,
   form,
@@ -8,7 +18,9 @@ import {
   minLength,
   maxLength,
   MetadataReducer,
+  createManagedMetadataKey,
 } from '@angular/forms/signals';
+import { debounceTime } from 'rxjs';
 
 const sumReducer: MetadataReducer<number, number> = {
   getInitial: () => 0,
@@ -18,6 +30,42 @@ const sumReducer: MetadataReducer<number, number> = {
 const USERNAME_HELP = createMetadataKey<string>();
 const HELP_LIST = createMetadataKey<string, string[]>(MetadataReducer.list());
 const PASSWORD_SCORE = createMetadataKey<number, number>(sumReducer);
+
+const USERNAME_GENERATOR = createManagedMetadataKey((value: Signal<string | undefined>) => {
+  const response = signal<string | null>(null);
+
+  const debouncedValue = toSignal(toObservable(value).pipe(debounceTime(500)));
+
+  const resourceRef = httpResource<{ id: number; username: string }[]>(() => {
+    const username = debouncedValue();
+    if (!username) {
+      return undefined;
+    }
+    return `http://localhost:3000/usernames?username:eq=${username}`;
+  });
+  effect(() => {
+    if (!resourceRef.hasValue()) {
+      return undefined;
+    }
+
+    const isUsernameTaken = resourceRef.value().length > 0;
+
+    if (isUsernameTaken) {
+      const randowNumber = Math.floor(Math.random() * 1000);
+      const newUsername = `${value()}${randowNumber}`;
+
+      untracked(() => {
+        response.set(newUsername);
+      }); // Evitar loop infinito de atualização do sinal
+    } else {
+      untracked(() => {
+        response.set(null);
+      }); // Evitar loop infinito de atualização do sinal
+    }
+  });
+
+  return response;
+});
 
 interface FormModel {
   username: string;
@@ -33,6 +81,7 @@ interface FormModel {
 export class Metadata {
   protected readonly USERNAME_HELP = USERNAME_HELP;
   protected readonly HELP_LIST = HELP_LIST;
+  protected readonly USERNAME_GENERATOR = USERNAME_GENERATOR;
 
   protected formModel = signal<FormModel>({
     username: '',
@@ -42,7 +91,9 @@ export class Metadata {
     required(schema.username, { message: 'Username é obrigatorio' });
     minLength(schema.username, 5, { message: 'Username precisa ter no minimo 5 caracteres' });
     maxLength(schema.username, 20, { message: 'Username precisa ter no maximo 20 caracteres' });
-
+    metadata(schema.username, USERNAME_GENERATOR, (fieldContext) => {
+      return fieldContext.value();
+    });
     metadata(schema.username, USERNAME_HELP, (fieldContext) => {
       const value = fieldContext.value();
       const valueLength = value.length;
@@ -112,7 +163,7 @@ export class Metadata {
     return 'Senha Forte';
   });
 
-    protected passwordScoreClass = computed(() => {
+  protected passwordScoreClass = computed(() => {
     const score = this.form.password().metadata(PASSWORD_SCORE)!();
 
     if (score < 25) {
